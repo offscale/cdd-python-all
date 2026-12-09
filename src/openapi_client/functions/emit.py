@@ -282,6 +282,8 @@ def emit_function(method: str, path: str, operation: Operation) -> cst.FunctionD
             left=url_value,
             operator=cst.Add(),
             right=cst.IfExp(
+                lpar=[cst.LeftParen()],
+                rpar=[cst.RightParen()],
                 test=cst.Name("query_params"),
                 body=cst.BinaryOperation(
                     left=cst.SimpleString("'?'"),
